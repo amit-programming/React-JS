@@ -1,0 +1,323 @@
+● What is Emmet? 
+Ans: Emmet is the essential toolkit for web-developers. It allows you to type shortcuts that are then expanded into full-fledged boiler plate code for writing HTML and CSS.
+
+● What is CDN? Why do we use it?
+
+Ans:
+CDN stands for Content Delivery Network.
+It is a network of distributed servers that deliver content (JavaScript files, CSS, images, videos, etc.) to users from the nearest server to their location.
+
+✅ Why we use it?
+
+Faster loading of resources (because they’re served from nearby servers).
+
+Reduces the load on your own server.
+
+Provides cached, optimized, and reliable delivery of files.
+
+Ensures better performance and user experience.
+
+Example: Instead of downloading react.js every time from Facebook’s server, you can load it quickly from a global CDN like cdnjs or jsDelivr.
+
+● What is React? Why is React known as React?
+
+(You already wrote this well, adding a bit more depth)
+
+Ans:
+React is a JavaScript library for building user interfaces (UI), especially for creating single-page applications (SPA).
+It uses a component-based architecture where the UI is broken down into reusable pieces.
+
+It’s called React because:
+
+It reacts to data/state changes instantly.
+
+Instead of reloading the entire page, React efficiently updates only the parts of the UI that have changed using its Virtual DOM.
+
+● What is difference between React and ReactDOM?
+
+Ans:
+
+React: The core library responsible for creating and managing components, states, props, and Virtual DOM.
+
+ReactDOM: The package that connects React to the real DOM in a web browser.
+
+🔹 In simple words:
+
+React = “brain” (logic & components)
+
+ReactDOM = “hands” (actually places things in the browser DOM).
+
+Example:
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+const element = <h1>Hello World</h1>;
+ReactDOM.createRoot(document.getElementById("root")).render(element);
+
+● What is difference between react.development.js and react.production.js files via CDN?
+
+Ans:
+
+react.development.js:
+
+Used during development.
+
+Contains helpful warnings, error messages, and debugging tools.
+
+File size is larger (slower performance).
+
+react.production.js:
+
+Used in production (live websites).
+
+Minified and optimized → smaller size & faster.
+
+Warnings/debug info removed for better performance.
+
+● What is async and defer?
+
+Ans:
+Both are attributes for the <script> tag that control how JavaScript files are loaded in an HTML page.
+
+async
+
+Script loads asynchronously with HTML parsing.
+
+Executes immediately after it’s downloaded, without waiting for HTML to finish.
+
+Good for independent scripts (like ads, analytics).
+
+defer
+
+Script also loads asynchronously, but execution is deferred until after HTML parsing is finished.
+
+Maintains the order of scripts.
+
+Best for scripts that depend on DOM being ready (like React, main.js).
+
+Example:
+
+<!-- async -->
+<script src="script.js" async></script>
+
+<!-- defer -->
+<script src="script.js" defer></script>
+
+
+
+
+
+. What is Emmet?
+
+👉 Emmet is a toolkit built into most modern code editors (like VS Code) that allows developers to write shortcuts (abbreviations) which then expand into full HTML/CSS code.
+
+Example:
+Typing ul>li*5 + Tab → expands into:
+
+<ul>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+</ul>
+
+
+✅ Saves time and avoids repetitive typing.
+
+2. Difference between a Library and Framework?
+
+Library: A collection of pre-written code you can call when needed. You control the flow.
+Example: React (you choose how to use it).
+
+Framework: Provides a complete structure and dictates the flow. Framework controls the flow.
+Example: Angular (you must follow its structure).
+
+📌 Think:
+
+Library → you call it
+
+Framework → it calls you
+
+3. What is CDN? Why do we use it?
+
+👉 CDN (Content Delivery Network) is a network of distributed servers around the world that deliver static files (JS, CSS, images, videos) from the nearest server location to the user.
+
+Why use it?
+
+Faster load time (files served from closest server)
+
+Reduces server load
+
+Improves caching
+
+High availability and reliability
+
+Example (React via CDN):
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+4. Why is React known as React?
+
+👉 React is named “React” because it is designed to react to changes in state.
+
+When data (state/props) changes → React efficiently updates and re-renders only the necessary UI components instead of reloading the whole page.
+
+5. What is crossorigin in script tag?
+
+👉 The crossorigin attribute is used when loading resources (like scripts) from a different domain.
+It defines how browsers handle CORS (Cross-Origin Resource Sharing) requests.
+
+Options:
+
+crossorigin="anonymous" → No credentials (cookies/auth headers).
+
+crossorigin="use-credentials" → Includes credentials.
+
+Example (React CDN often uses this):
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+
+6. Difference between React and ReactDOM?
+
+React: The core library for creating UI components (handles state, props, JSX).
+
+ReactDOM: Provides methods specifically for interacting with the DOM (browser).
+
+Example:
+
+// React part
+function App() {
+  return <h1>Hello World</h1>;
+}
+
+// ReactDOM part
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+7. Difference between react.development.js and react.production.js (via CDN)?
+
+react.development.js:
+
+Unminified, readable
+
+Includes extra warnings, error messages, debugging help
+
+Used during development
+
+react.production.js:
+
+Minified, optimized
+
+Removes dev warnings → smaller & faster
+
+Used in production deployment
+
+8. What is async and defer? (in <script> tag)
+
+Both are used for loading JavaScript files without blocking HTML parsing.
+
+async:
+
+Script loads asynchronously (in parallel with HTML parsing).
+
+Executes immediately after download finishes, possibly before HTML is fully parsed.
+
+Best for independent scripts (e.g., analytics).
+
+defer:
+
+Script loads in parallel with HTML parsing.
+
+Executes after HTML parsing is complete, in order.
+
+Best for scripts that depend on full DOM.
+
+Example:
+
+<script src="file.js" async></script> <!-- Loads & executes ASAP -->
+<script src="file.js" defer></script> <!-- Loads but waits until 
+
+
+
+
+1. What is a Library?
+
+👉 A Library is a collection of prewritten code and functions that developers can use to perform common tasks.
+
+You are in control: you decide when, where, and how to use the library functions.
+
+Example: React, jQuery, Lodash
+
+📌 Example in JavaScript (using Lodash library):
+
+const _ = require("lodash");
+let arr = [1, 2, 2, 3, 4];
+console.log(_.uniq(arr)); // [1, 2, 3, 4]  --> uniq function from Lodash library
+
+2. What is a Framework?
+
+👉 A Framework provides a structured way to build applications.
+
+The framework is in control: it calls your code at specific points (known as “Inversion of Control”).
+
+Example: Angular, Django, Spring, ASP.NET MVC
+
+📌 Example (Angular framework):
+
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `<h1>Hello Angular</h1>`
+})
+export class AppComponent {}
+
+
+Here, Angular controls the lifecycle of the component.
+
+3. Similarities between Library and Framework
+
+✅ Even though they differ in control, they have similarities:
+
+Reusable Code → Both provide prewritten code to save development time.
+
+Efficiency → Both help speed up development and reduce errors.
+
+Abstraction → Both hide complex low-level details, so developers can focus on business logic.
+
+Community Support → Popular ones have large ecosystems and communities.
+
+Improve Maintainability → Both encourage structured code and reusability.
+
+📌 Quick Analogy:
+
+Library = You are the chef. You pick and use ingredients (functions) as you want.
+
+Framework = You are given a recipe. You must follow the cooking steps as defined by the framework.
+
+👉 Do you want me to create a comparison table (Library vs Framework vs Similarities) so you can memorize it faster for interviews?
+
+You said:
+Difference between a Library and Framework?
+
+
+Perfect 👌 Let’s make this super clear —
+
+Difference between a Library and Framework
+Feature	Library	Framework
+Definition	Collection of prewritten code that you can call when needed.	A structured environment that dictates how your application is built.
+Control (Flow of Code)	You are in control – you decide when & where to call the library.	Framework is in control – it calls your code (Inversion of Control).
+Flexibility	More flexible, you can pick and choose functions.	Less flexible, you must follow the framework’s rules and structure.
+Learning Curve	Usually easier to learn (smaller in scope).	Steeper learning curve (covers more areas).
+Examples	React, jQuery, Lodash, NumPy	Angular, Django, Spring, ASP.NET MVC
+Use Case	Best for solving specific problems or adding features.	Best for building full-fledged applications with structure.
+
+📌 Analogy:
+
+Library → Like choosing tools from a toolbox. You decide which tool to use and when.
+
+Framework → Like being given a blueprint to build a house. You must follow the structure and rules already defined.
+
+
+
